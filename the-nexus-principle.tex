@@ -1,0 +1,614 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{xcolor}
+
+% ---------- theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{postulate}{Postulate}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{prediction}{Prediction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{motivation}{Motivation (heuristic)}
+
+% ---------- macros ----------
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\langle #2|}
+\newcommand{\Hs}{\mathcal{H}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\anull}{a_0}
+
+\title{\textbf{The Nexus Principle: Emergent Spacetime, Gauge Redundancy,\\ and the Dark Sector from Stationarity of\\ Entanglement and Complexity}\thanks{Preprint, version 2, revised in response to an adversarial referee report; the report and a point-by-point response accompany the source. Not peer reviewed by a journal. This manuscript is an exploratory theoretical synthesis: results taken from the literature are cited as such, new rigorous statements are presented with proofs, and all speculative steps are explicitly labeled as conjectures, postulates, or heuristics.}}
+
+\author{Marco Kl\"{u}ppel\\ \small Independent Researcher}
+\date{June 10, 2026 (v2)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We develop a framework, the \emph{Nexus}, in which spacetime geometry, gauge interactions, and inertial mass are not fundamental but emerge from the quantum-informational structure of a single state. Distance is \emph{defined} from mutual information; kinematic locality (exponential clustering of correlations) then follows automatically, its nontrivial content being the correlation bound of Wolf et al.\ (Prop.~\ref{prop:locality}); dynamical locality remains open. The dynamical content of the framework is a variational statement, the \emph{Nexus principle}---for every subsystem $R$, the functional $S(\rho_R)-\langle K_R\rangle-\alpha^{-1}\C(\rho_R)$ is stationary---\emph{together with} one structural input, an area-law generalized entropy (Postulate~\ref{post:area}): two postulates, not one. In the limit $\alpha\to\infty$, stationarity is the first law of entanglement (Thm.~\ref{thm:firstlaw}) and, by results of Faulkner et al.\ and Jacobson combined with the area-law input, equivalent to the (linearized) Einstein equations (Thm.~\ref{thm:einstein}). Gauge symmetry is identified with the redundancy of an underlying quantum error-correcting code; we exhibit the mechanism exactly in a three-qutrit model, including an exact kernel characterization of the constraints (Lemma~\ref{lem:qutrit}), and state as a sharp open conjecture that the Standard Model group arises as the automorphism structure of optimal codes in $3{+}1$ dimensions (Conj.~\ref{conj:sm}). The complexity term activates only at accelerations below $\anull=\eta\, cH$ with $\eta=\mathcal{O}(1)$; the crossover itself remains heuristic, but the deep-infrared branch of the resulting functional is pinned uniquely by a single structural assumption---spacetime scale invariance, in Milgrom's sense (Lemma~\ref{lem:scaleinv})---yielding the Bekenstein--Milgrom form, from which flat rotation curves and the baryonic Tully--Fisher relation follow (Thm.~\ref{thm:btfr}); the observed radial-acceleration scale is consistent with $\eta=\mathcal{O}(1)$ within the measurement's systematics, though the coefficient is not derived. On the contemporaneous-horizon reading of the complexity price (Sec.~\ref{sec:whichH}), the scale must evolve with redshift as $H(z)$---a clean discriminator against particle dark matter, which we confront with the existing, currently mixed high-redshift kinematics. We list five falsifiers, an explicit account of what is derived versus posited, and the open problems.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+General relativity (GR) and the Standard Model (SM) can be written as a single effective action,
+\begin{equation}\label{eq:effective}
+S \;=\; \int \dd^4x\,\sqrt{-g}\,\Big[\tfrac{1}{2\kappa}R \;-\;\tfrac14 F_{\mu\nu}^a F^{a\,\mu\nu}\;+\;i\bar\psi\gamma^\mu D_\mu\psi\;+\;|D_\mu\phi|^2 - V(\phi)\;+\;\bar\psi\,y\,\phi\,\psi + \mathrm{h.c.}\Big],
+\end{equation}
+but this is a juxtaposition, not a unification: the gravitational term is classical, the matter terms quantum, and the structure of the gauge group, the value of the couplings, and the dark sector are inputs rather than outputs.
+
+Over the past three decades a body of rigorous and semi-rigorous results has accumulated suggesting that \eqref{eq:effective} is an \emph{effective thermodynamic description} of an underlying quantum-informational system: the Einstein equations follow from entanglement thermodynamics \cite{Jacobson1995,FGHMV2014,Jacobson2016}; spacetime connectivity tracks entanglement \cite{RT2006,VanRaamsdonk2010,ER-EPR}; the holographic map has the structure of a quantum error-correcting code \cite{ADH2015,HarlowOoguri}; gravity may carry an intrinsic elastic response at cosmological acceleration scales \cite{Verlinde2011,Verlinde2017}; and the Einstein equations themselves have been recast as statements about varying and growing complexity \cite{Czech2018,Susskind2018,BrownSusskind2018}. These results are usually presented separately. The purpose of this paper is to assemble them into a single, minimal set of postulates, to prove what can be proved at that level of generality, to label sharply what cannot, and to extract falsifiable consequences.
+
+\paragraph{Contributions.} Concretely, we
+\begin{enumerate}
+\item define a background-free kinematics (the \emph{Nexus}, Sec.~\ref{sec:framework}) in which distance is derived from mutual information, and prove that \emph{kinematic} locality---exponential clustering of correlations---is then automatic (Prop.~\ref{prop:locality}; the proof combines Pinsker's inequality with the correlation bound of \cite{WVHC}; dynamical locality is not derived, Remark~\ref{rem:circular});
+\item state the dynamics as a variational principle (Postulate~\ref{post:nexus}) \emph{plus} an explicit area-law input for generalized entropy (Postulate~\ref{post:area})---the count is two postulates, not one---and prove that the entanglement sector reproduces the first law of entanglement (Thm.~\ref{thm:firstlaw}, self-contained proof) and hence, by \cite{FGHMV2014,Jacobson2016} together with the area-law input, the Einstein equations (Thm.~\ref{thm:einstein}, proof sketch with attribution; Remark~\ref{rem:bookkeeping} states exactly where the gravitational content enters);
+\item exhibit gauge structure as code redundancy in a fully worked three-qutrit example with explicit logical operators and an exact kernel characterization of the constraints (Lemma~\ref{lem:qutrit}, complete proof in Appendix~\ref{app:qutrit}), and formulate the Standard-Model question as a precise conjecture (Conj.~\ref{conj:sm});
+\item motivate from the complexity term the crossover scale $\anull=\eta cH$ (heuristically, and so labeled), prove that deep-infrared scale invariance then fixes the kinetic density uniquely to the cubic branch of an AQUAL-type \cite{BekensteinMilgrom1984} functional (Lemma~\ref{lem:scaleinv}), derive its stationarity equation (Prop.~\ref{prop:aqual}) and its consequences, flat rotation curves and the baryonic Tully--Fisher relation $v^4=GM\anull$ (Thm.~\ref{thm:btfr}), with $\eta=\mathcal{O}(1)$ not derived (Sec.~\ref{sec:numbers});
+\item state the framework's signature prediction---redshift evolution of the radial-acceleration scale, $g_\dagger(z)=\eta\,c\,H(z)$ on the contemporaneous-horizon reading (Sec.~\ref{sec:whichH})---confront it with the existing high-redshift kinematics, and list four further falsifiers (Sec.~\ref{sec:predictions});
+\item situate the construction relative to its closest prior art (Sec.~\ref{sec:prior}) and list the open problems that currently separate this framework from a theory (Sec.~\ref{sec:limitations}).
+\end{enumerate}
+
+Throughout, $\hbar=c=k_B=1$ unless restored explicitly; metric signature $(-,+,+,+)$; $\kappa = 8\pi G$.
+
+\section{The Nexus framework}\label{sec:framework}
+
+\subsection{Kinematics}
+
+\begin{definition}[Nexus]\label{def:nexus}
+A \emph{Nexus} is a triple $\mathcal{N}=(\mathcal{X},\Hs,\ket\Psi)$ where $\mathcal{X}=\{x\}$ is a finite index set (``factors''), $\Hs=\bigotimes_{x\in\mathcal{X}}\Hs_x$ with $\dim\Hs_x<\infty$, and $\ket\Psi\in\Hs$ is a unit vector. For $R\subseteq\mathcal{X}$ write $\rho_R=\Tr_{\bar R}\ketbra\Psi\Psi$, $S(\rho_R)=-\Tr\rho_R\ln\rho_R$, and for disjoint $x,y$ the mutual information
+\begin{equation}
+I(x{:}y)\;=\;S(\rho_x)+S(\rho_y)-S(\rho_{xy}).
+\end{equation}
+\end{definition}
+
+No spatial arrangement of the factors is assumed. Geometry is \emph{defined}:
+
+\begin{definition}[Informational distance]\label{def:distance}
+Fix a correlation scale $\xi>0$ and a normalization $I_0>0$. The \emph{informational distance} between factors is
+\begin{equation}\label{eq:distance}
+d(x,y)\;:=\;-\,\xi\,\ln\frac{I(x{:}y)}{I_0}\,,
+\end{equation}
+with $d(x,y):=+\infty$ when $I(x{:}y)=0$.
+\end{definition}
+
+\begin{postulate}[Relational monism]\label{post:monism}
+There is no spacetime and there are no fields at the fundamental level. All physical structure is carried by $(\mathcal{X},\ket\Psi)$; macroscopic geometry is the large-scale shape of the \emph{premetric} space generated by \eqref{eq:distance} on coarse-grained factors (a genuine metric only for geometric states, Remark~\ref{rem:geometric}).
+\end{postulate}
+
+\begin{postulate}[Code structure]\label{post:code}
+The physically realized states form a subspace $\Hs_{\rm code}\subseteq\Hs$ which is a quantum error-correcting code protecting logical data against erasure of bounded subsets of $\mathcal{X}$, with capacity bounded by the covariant entropy bound \cite{Bousso1999}: $\ln\dim\Hs_{\rm code}\le A_\partial/4G$ for the bounding surfaces that emerge via Definition~\ref{def:distance}.
+\end{postulate}
+
+\begin{postulate}[Generalized entropy]\label{post:area}
+For geometric states (Remark~\ref{rem:geometric}), the entropy assigned to a region $R$ bounded by a surface of emergent area $A(\partial R)$ is the generalized entropy
+\[
+S_{\rm gen}(R)\;=\;\frac{A(\partial R)}{4G}\;+\;S(\rho_R)
+\]
+\cite{Bekenstein1973,Hawking1975,RT2006}, with $G$ a constant of the code. We state this as a separate postulate deliberately: it is a structural input, \emph{not} a consequence of Postulates~\ref{post:monism}--\ref{post:code}---the capacity bound of Postulate~\ref{post:code} constrains the coefficient but does not fix its saturation, and all gravitational content of Section~\ref{sec:geometry} enters through this term.
+\end{postulate}
+
+\subsection{Dynamics}
+
+For a region $R$ let $K_R := -\ln \rho_R^{(0)}$ denote the modular Hamiltonian of a fixed reference (equilibrium/vacuum) state $\rho_R^{(0)}$, and let $\C(\rho_R)$ denote the circuit complexity of $\rho_R$ in the Nielsen geometric sense \cite{Nielsen2006} (minimal geodesic length in the unitary group, with a metric penalizing nonlocal generators, needed to prepare a purification of $\rho_R$ from an unentangled reference).
+
+\begin{postulate}[Nexus principle]\label{post:nexus}
+Physical states render the functional
+\begin{equation}\label{eq:nexusprinciple}
+\boxed{\;\;\mathcal{F}[R]\;=\;S(\rho_R)\;-\;\big\langle K_R\big\rangle_{\rho}\;-\;\frac{1}{\alpha}\,\C(\rho_R)\;\;}
+\end{equation}
+stationary under all admissible first-order variations of the global state, for every region $R$. \emph{Admissible} means: induced by norm-preserving perturbations $\ket\Psi\mapsto\ket\Psi+\epsilon\ket{\delta\Psi}+\mathcal{O}(\epsilon^2)$ generated by bounded operators supported on finitely many factors. For geometric states the entropy entering $\mathcal{F}[R]$ is the generalized entropy of Postulate~\ref{post:area}. The \emph{complexity price} $\alpha$ is set by the de Sitter temperature of the emergent cosmology, $\alpha^{-1}\propto T_{\rm dS}=H/2\pi$ \cite{GibbonsHawking1977}, so that the third term is negligible whenever local modular temperatures far exceed $T_{\rm dS}$ (on the choice of $H$ in an evolving universe, see Sec.~\ref{sec:whichH}).
+\end{postulate}
+
+Postulates~\ref{post:area} and~\ref{post:nexus} together carry the dynamical content of the framework---two postulates, not one: the area-law input does real work in Theorem~\ref{thm:einstein} and is not implied by the others. Sections \ref{sec:geometry}--\ref{sec:dark} unpack the three regimes: the $S-\langle K\rangle$ sector (gravity), the code sector (gauge forces), and the $\C$ sector (inertia and the dark sector).
+
+\section{Emergent geometry and gravity}\label{sec:geometry}
+
+\subsection{Kinematic locality from the definition of distance}
+
+\begin{lemma}[Basic properties of $d$]\label{lem:dprops}
+For all $x\neq y$: (i) $I(x{:}y)\ge 0$, with equality iff $\rho_{xy}=\rho_x\otimes\rho_y$; (ii) $I(x{:}y)\le 2\min\big(\ln\dim\Hs_x,\ln\dim\Hs_y\big)$. Consequently, with $I_0:=2\ln\dim\Hs_x$ (uniform local dimension), $d(x,y)\in[0,\infty]$ and $d(x,y)\to\infty$ as the factors decorrelate.
+\end{lemma}
+
+\begin{proof}
+(i) $I(x{:}y)=S\big(\rho_{xy}\,\big\|\,\rho_x\otimes\rho_y\big)$, the quantum relative entropy, nonnegative and faithful by Klein's inequality (Thm.~\ref{thm:klein}). (ii) Subadditivity gives $I\le 2\min(S_x,S_y)$ via the Araki--Lieb inequality $|S_x-S_y|\le S_{xy}$, and $S_x\le\ln\dim\Hs_x$.
+\end{proof}
+
+\begin{proposition}[Emergent locality]\label{prop:locality}
+Let $O_x,O_y$ be observables supported on single factors. Then
+\begin{equation}\label{eq:clustering}
+\big|\langle O_xO_y\rangle - \langle O_x\rangle\langle O_y\rangle\big| \;\le\; \|O_x\|\,\|O_y\|\,\sqrt{2I_0}\;e^{-d(x,y)/2\xi}.
+\end{equation}
+Correlations decay exponentially in the informational distance: \emph{cluster decomposition holds by construction}.
+\end{proposition}
+
+\begin{proof}
+By the correlation bound of Wolf--Verstraete--Hastings--Cirac \cite{WVHC} (self-contained proof in Appendix~\ref{app:wvhc}),
+\[
+I(x{:}y)\;\ge\;\frac{\big(\langle O_xO_y\rangle_c\big)^2}{2\,\|O_x\|^2\|O_y\|^2},
+\]
+where $\langle\cdot\rangle_c$ denotes the connected correlator. Inverting \eqref{eq:distance}, $I(x{:}y)=I_0\,e^{-d(x,y)/\xi}$, and substituting yields \eqref{eq:clustering}.
+\end{proof}
+
+\begin{remark}[What is and is not being claimed]\label{rem:circular}
+Since $d$ is \emph{defined} as a decreasing function of $I$, exponential clustering \emph{in $d$} is partly definitional; the nontrivial content of Prop.~\ref{prop:locality} is the WVHC bound, which controls \emph{all} connected correlators by a single information-theoretic quantity. Two genuinely open locality questions remain: the extension to extended regions, and \emph{dynamical} locality---Lieb--Robinson cones \cite{LiebRobinson1972} and an emergent causal structure---which we do not derive. ``Locality'' in this paper, unqualified, means the kinematic statement \eqref{eq:clustering}.
+\end{remark}
+
+\begin{remark}[Geometric states]\label{rem:geometric}
+$d$ is a premetric; the triangle inequality is \emph{not} automatic. We call $\ket\Psi$ \emph{geometric} if the coarse-grained distance \eqref{eq:distance} embeds into a smooth Riemannian manifold $(M,g)$ with uniformly low distortion. That generic states are not geometric is a feature: classical spacetime is a special, low-energy phase of the Nexus. This usage follows \cite{CCM2017}, where conditions for approximate embeddability and the recovery of an effective metric are analyzed; tensor-network constructions \cite{Swingle2012} provide explicit geometric states. Figure~\ref{fig:toy} realizes the full pipeline numerically in a twelve-qubit mini-Nexus: the informational distance reconstructs the underlying ring from scrambled entanglement data alone, while a Haar-random control state yields no geometry.
+\end{remark}
+
+\begin{figure}[!tp]
+\centering
+\includegraphics[width=0.84\textwidth]{figs/fig1_emergent_geometry.pdf}
+\caption{\small A numerical mini-Nexus ($N=12$ transverse-field Ising ring, $h/J=1.5$, exact ground state; companion script \texttt{toy\_nexus.py}). \textbf{(a)} Pairwise mutual information with deliberately scrambled site labels: this matrix is the \emph{only} input to the pipeline---no spatial information enters. \textbf{(b)} Classical MDS embedding of the informational distance $d=-\xi\ln(I/I_0)$ (Def.~\ref{def:distance}): the ring geometry emerges, with true lattice neighbors adjacent; the Pearson correlation between $d$ and the true ring distance is $0.98$. \textbf{(c)} Check of Prop.~\ref{prop:locality}: connected correlators $|\langle Z_xZ_y\rangle_c|$ lie below the WVHC bound $\sqrt{2I_0}\,e^{-d/2\xi}$ (line) for all pairs and cluster exponentially in $d$. \textbf{(d)} Control: the same pipeline applied to a Haar-random state recovers no geometry---generic states are not geometric (Remark~\ref{rem:geometric}).}
+\label{fig:toy}
+\end{figure}
+
+\subsection{The entanglement sector: first law and Einstein equations}
+
+We now restrict to geometric states whose coarse-grained description is a quantum field theory on $(M,g)$, and take $R$ to be a causal-diamond ball $B_R$ of radius $R$ centered at a point. For a CFT vacuum the modular Hamiltonian of a ball is local \cite{CHM2011,BCHM2013}:
+\begin{equation}\label{eq:modular}
+K_{B} \;=\; 2\pi\!\int_{|\vec x|<R}\!\dd^{3}x\;\frac{R^2-|\vec x|^2}{2R}\,T_{00}(\vec x)\;+\;\mathrm{const}.
+\end{equation}
+
+\begin{theorem}[First law of entanglement]\label{thm:firstlaw}
+Let $\sigma=\rho^{(0)}_{B}$ be the vacuum reduced state on $B$, and let $\lambda\mapsto\rho(\lambda)$ be a differentiable family of states with $\rho(0)=\sigma$. Then
+\begin{equation}\label{eq:firstlaw}
+\frac{\dd}{\dd\lambda}\Big[S(\rho(\lambda))-\langle K_B\rangle_{\rho(\lambda)}\Big]_{\lambda=0}=0,
+\qquad\text{i.e.}\qquad \delta S = \delta\langle K_B\rangle .
+\end{equation}
+In particular, the entanglement sector of Postulate~\ref{post:nexus} is satisfied automatically to first order around the vacuum.
+\end{theorem}
+
+\begin{proof}
+With $K_B=-\ln\sigma$ (additive constant fixed by normalization),
+\[
+S\big(\rho(\lambda)\,\big\|\,\sigma\big)\;=\;\Tr\rho\ln\rho-\Tr\rho\ln\sigma
+\;=\;-\,S(\rho(\lambda))+\langle K_B\rangle_{\rho(\lambda)} .
+\]
+Thus $S-\langle K_B\rangle=-S(\rho\|\sigma)+\text{const}$. By Klein's inequality (Appendix~\ref{app:klein}), $S(\rho\|\sigma)\ge0$ with equality at $\lambda=0$; a differentiable function attaining an interior minimum has vanishing first derivative. \eqref{eq:firstlaw} follows. (At second order one obtains positivity of relative-entropy curvature---quantum Fisher information---which is the information-theoretic shadow of the positivity of canonical energy.)
+\end{proof}
+
+\begin{remark}[Continuum caveat]\label{rem:typeIII}
+The proof is finite-dimensional. In quantum field theory $S(\rho_B)$ and $\langle K_B\rangle$ are separately UV-divergent (the local algebras are type III), while the relative entropy remains well-defined \cite{Araki1976}; the combination $S-\langle K_B\rangle=-S(\rho\|\sigma)+\text{const}$ is therefore the meaningful object, and \eqref{eq:firstlaw} is the stationarity of precisely that combination. All uses of Theorem~\ref{thm:firstlaw} below are to be read in this sense.
+\end{remark}
+
+\begin{theorem}[Einstein equations from entanglement equilibrium {\cite{FGHMV2014,Jacobson2016}}]\label{thm:einstein}
+Assume (a) geometric states with the generalized entropy of Postulate~\ref{post:area}, $S_{\rm gen}=A(\partial B)/4G+S_{\rm out}$, (b) the ball modular Hamiltonian \eqref{eq:modular}, and (c) the equilibrium condition $\delta S_{\rm gen}=0$ at fixed volume for all small balls $B$, all centers, and all frames. Then the metric perturbation satisfies the linearized Einstein equations
+\[
+\delta G_{\mu\nu}\;=\;8\pi G\,\delta\langle T_{\mu\nu}\rangle ,
+\]
+and the full nonlinear equations follow upon replacing the area by the Wald entropy functional and iterating \cite{IyerWald1994}.
+\end{theorem}
+
+\begin{proof}[Proof sketch (with attribution)]
+For a small ball, $\delta S_{\rm out}=\delta\langle K_B\rangle$ by Theorem~\ref{thm:firstlaw} together with \eqref{eq:modular}, which expresses $\delta\langle K_B\rangle$ as a weighted integral of $\delta\langle T_{00}\rangle$ over $B$. The area variation $\delta A/4G$ is, at fixed volume, the same weighted integral of $\delta G_{00}/8\pi G$ (a local geometric computation in Riemann normal coordinates). Equilibrium $\delta S_{\rm gen}=0$ equates the two integrands for all $R$; ranging over centers gives the $00$-component everywhere, and ranging over boosted frames promotes it to the full tensor equation contracted with arbitrary null/timelike vectors, hence $\delta G_{\mu\nu}=8\pi G\,\delta\langle T_{\mu\nu}\rangle$ up to a term fixed by the Bianchi identity (the cosmological constant, on which see Sec.~\ref{sec:dark}). Details: \cite{FGHMV2014} (holographic derivation), \cite{Jacobson2016} (background-free maximal-vacuum-entanglement derivation), \cite{IyerWald1994} (nonlinear completion).
+\end{proof}
+
+\begin{remark}[Where the gravitational content lives]\label{rem:bookkeeping}
+Theorem~\ref{thm:firstlaw} shows that around the vacuum the $S-\langle K\rangle$ sector is stationary \emph{identically}---by itself it carries no gravitational content. All gravitational content of Theorem~\ref{thm:einstein} enters through the area term of Postulate~\ref{post:area}, with its coefficient $1/4G$, and the fixed-volume comparison. Moreover, for finite $\alpha$ the vacuum is a stationary point of the full functional \eqref{eq:nexusprinciple} only where $\delta\C=0$; the Einstein sector is exact in the limit $\alpha\to\infty$, which is the regime $T_g\gg T_{\rm dS}$ of Sec.~\ref{sec:dark}. The frequently tempting summary ``Einstein's equations from one variational principle'' is therefore an overstatement, and we do not make it.
+\end{remark}
+
+\begin{remark}[Interpretation]
+In the Nexus, gravity is not a force mediated by a fundamental quantum; it is the thermodynamic elasticity of the entanglement pattern. A graviton is a collective mode (as a phonon is to a crystal), and perturbative nonrenormalizability of \eqref{eq:effective} is expected and harmless, exactly as for hydrodynamics.
+\end{remark}
+
+\section{Gauge structure as code redundancy}\label{sec:gauge}
+
+Postulate~\ref{post:code} states that the physical subspace is an erasure code. This section shows---in the smallest nontrivial example, completely explicitly---that such codes automatically generate the two defining phenomena of gauge theory: \emph{redundant representations} of the same logical operator, and \emph{constraints} (pure-gauge operators that annihilate physical states). The example is the three-qutrit code of \cite{ADH2015}.
+
+Let $\Hs_x=\mathbb{C}^3$ with basis $\ket0,\ket1,\ket2$, and define the code subspace $\Hs_{\rm code}\subset(\mathbb{C}^3)^{\otimes3}$ spanned by
+\begin{equation}\label{eq:code}
+\begin{aligned}
+\ket{\bar 0}&=\tfrac1{\sqrt3}\big(\ket{000}+\ket{111}+\ket{222}\big),\\
+\ket{\bar 1}&=\tfrac1{\sqrt3}\big(\ket{012}+\ket{120}+\ket{201}\big),\\
+\ket{\bar 2}&=\tfrac1{\sqrt3}\big(\ket{021}+\ket{102}+\ket{210}\big).
+\end{aligned}
+\end{equation}
+Let $X\ket j=\ket{j{+}1\bmod3}$ and $Z\ket j=\omega^j\ket j$, $\omega=e^{2\pi i/3}$, be the qutrit Weyl operators, and let $\bar X\ket{\bar\imath}=\ket{\overline{\imath{+}1}}$, $\bar Z\ket{\bar\imath}=\omega^{i}\ket{\bar\imath}$ be the logical ones.
+
+\begin{lemma}[Gauge structure of the three-qutrit code]\label{lem:qutrit}
+\begin{enumerate}
+\item[(i)] \emph{(No local observables.)} For every code state $\ket{\bar\psi}\in\Hs_{\rm code}$ and every single site $x$, $\rho_x=\tfrac13\one$. No single-factor measurement carries any logical information.
+\item[(ii)] \emph{(Redundant representations.)} The operators
+\[
+\bar X^{(23)}=\one\otimes X\otimes X^2,\qquad \bar Z^{(23)}=\one\otimes Z^2\otimes Z
+\]
+implement $\bar X,\bar Z$ exactly on $\Hs_{\rm code}$, and cyclic relabeling gives realizations $\bar X^{(12)},\bar Z^{(12)}$ and $\bar X^{(31)},\bar Z^{(31)}$ supported on the other two pairs. Every logical operator admits a representation on \emph{any} two of the three factors.
+\item[(iii)] \emph{(Constraints.)} Let $G_{X}:=\bar X^{(12)}-\bar X^{(23)}$ and $G_{Z}:=\bar Z^{(12)}-\bar Z^{(23)}$. These differences annihilate $\Hs_{\rm code}$, and conversely: the joint kernel, taken in the \emph{full} Hilbert space, is exactly the code,
+\[
+\ker G_X\,\cap\,\ker G_Z\;=\;\Hs_{\rm code}.
+\]
+Physical states are precisely the solutions of the constraints---in analogy with Gauss laws; the exact content of that analogy, and its limits, are stated in Remark~\ref{rem:gaugegroup}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Explicit computation; written out in Appendix~\ref{app:qutrit}.
+\end{proof}
+
+\begin{remark}[The gauge group, exactly]\label{rem:gaugegroup}
+The Gauss-law analogy can be made sharp in one direction and must be limited in another. \emph{Sharp:} let $g_1:=X^{\otimes3}$ and $g_2:=Z^{\otimes3}$. These commute, satisfy $g_1^3=g_2^3=\one$, act as the identity on $\Hs_{\rm code}$, and generate $G_{\rm gauge}:=\langle g_1,g_2\rangle\cong\mathbb{Z}_3\times\mathbb{Z}_3$; the proof of Lemma~\ref{lem:qutrit}(iii) in Appendix~\ref{app:qutrit} shows that the code is \emph{exactly} the invariant (singlet) sector of $G_{\rm gauge}$. Moreover the redundant logical representations differ by gauge operators as \emph{operator identities on all of} $\Hs$, not merely on the code:
+\[
+\bar X^{(12)}=\bar X^{(23)}\,g_1,\qquad
+\bar X^{(31)}=\bar X^{(23)}\,g_1^{2},\qquad
+\bar Z^{(12)}=\bar Z^{(23)}\,g_2^{2},\qquad
+\bar Z^{(31)}=\bar Z^{(23)}\,g_2,
+\]
+so that $G_X=\bar X^{(23)}(g_1-\one)$ and $G_Z=\bar Z^{(23)}(g_2^{2}-\one)$: changing the pair on which a logical operator is represented is multiplication by a Gauss-law operator---``the same observable in a different gauge''---and the constraints vanish exactly on the gauge-invariant sector, as in a lattice gauge theory with finite structure group. \emph{Limited:} the $G$'s themselves are differences of unitaries, not self-adjoint generators; the group here is discrete, with no local gauge orbits and no edge modes---continuous symmetry and edge structure require code \emph{families} in the sense of \cite{HarlowOoguri}, of which this example is the minimal discrete shadow. (All four identities, the group relations, and the singlet-sector characterization have been verified by exact numerics.)
+\end{remark}
+
+The lesson generalizes: in holographic codes, a bulk (logical) operator has many boundary representations, and the simultaneous validity of all of them on the code subspace is the error-correction property \cite{ADH2015}. Harlow and Ooguri have shown that in this setting exact global symmetries of the bulk are forbidden, while gauge symmetries correspond precisely to the redundancy structure of the code, with the associated edge modes \cite{HarlowOoguri}. Within the Nexus this inverts the usual logic: \emph{gauge invariance is not imposed; it is the visible shadow of error correction}.
+
+\begin{conjecture}[Standard Model as optimal code]\label{conj:sm}
+Among erasure codes on factor networks whose informational geometry (Def.~\ref{def:distance}) is an approximately flat three-dimensional space, and which satisfy Postulate~\ref{post:code} with local correctability, the codes of maximal capacity at fixed complexity price $\alpha$---the complexity of a code being the Nielsen complexity \cite{Nielsen2006} of its encoding isometry---possess a redundancy (edge-mode) structure whose connected automorphism group is
+\[
+G_{\rm SM}\;=\;\big[SU(3)\times SU(2)\times U(1)\big]/\Gamma,\qquad \Gamma\subseteq\mathbb{Z}_6 ,
+\]
+and their logical algebra decomposes into three isomorphic generations of chiral representations.
+\end{conjecture}
+
+\begin{remark}[Status]
+Conjecture~\ref{conj:sm} is the central open problem of this program and is \emph{not} established here, nor anywhere. What makes it a conjecture rather than a slogan is that each ingredient is independently defined: ``capacity'' (logical dimension under Postulate~\ref{post:code}), ``complexity price'' (the Nielsen complexity of the encoding isometry, defined in the conjecture statement itself; scheme dependence as per Limitation~6), ``automorphism group of the redundancy structure'' (as in \cite{HarlowOoguri}, of which Remark~\ref{rem:gaugegroup} computes the simplest discrete instance). A proof or refutation in restricted code families (stabilizer codes on three-dimensional cell complexes) is a well-posed mathematical problem.
+\end{remark}
+
+\section{Complexity: inertia, the radial-acceleration scale, and the dark sector}\label{sec:dark}
+
+\subsection{Where the complexity term wakes up}
+
+\begin{motivation}
+Two scalings compete in \eqref{eq:nexusprinciple}. For semiclassical regions, entanglement entropy obeys an area law, $S\sim A/4G$, while complexity obeys a volume law, $\C\sim V$ in code-step units \cite{Nielsen2006,BrownEtAl2016}; complexity growth saturates the bound $\dot\C\lesssim 2E/\pi$ \cite{Lloyd2000}. The local price of maintaining bound information in a region with gravitational acceleration $g$ is governed by its modular (Unruh) temperature $T_g=g/2\pi$ \cite{Unruh1976}; the global budget is set by the de Sitter temperature $T_{\rm dS}=H/2\pi$ \cite{GibbonsHawking1977}. For $T_g\gg T_{\rm dS}$ the area term dominates and Sec.~\ref{sec:geometry} applies unchanged; for $T_g\lesssim T_{\rm dS}$ the volume term is no longer negligible. The crossover acceleration is therefore
+\begin{equation}\label{eq:a0}
+\anull\;=\;\eta\,c\,H,\qquad \eta=\mathcal{O}(1).
+\end{equation}
+We state the epistemic status bluntly: nothing in this paper \emph{derives} the functional below from the Nielsen complexity of Sec.~\ref{sec:framework}---no such calculation exists yet. What \emph{can} be done is to reduce the arbitrariness to a single structural assumption: Lemma~\ref{lem:scaleinv} below shows that deep-infrared \emph{scale invariance} forces the cubic kinetic density uniquely. The deep-infrared branch is then no longer ``whatever coincides with the deep-MOND limit'' \cite{Milgrom1983,BekensteinMilgrom1984} but ``the unique scale-free local functional below the crossover''---an assumption with independent phenomenological standing \cite{Milgrom2009}, which the complexity sector motivates (below the crossover the only surviving scale is the bath scale $\anull$ itself) but does not yet derive. What the Nexus supplies is the provenance and cosmological anchoring of the scale \eqref{eq:a0} and, via Lemma~\ref{lem:scaleinv}, the uniqueness of the deep-infrared branch; the interpolation $\mathfrak{f}$ remains phenomenological. Everything after Definition~\ref{def:Feff} is, however, exact.
+\end{motivation}
+
+\begin{lemma}[Deep-infrared form from scale invariance]\label{lem:scaleinv}
+Assume that for $|\nabla\Phi|\ll\anull$ the effective static functional is local, with kinetic density $h(|\nabla\Phi|)$ at leading order in derivatives and $h(0)=0$, and that the deep-infrared sector is invariant under the spacetime scaling $(t,\vec x)\mapsto(\lambda t,\lambda\vec x)$, $\lambda>0$, under which $\Phi\mapsto\Phi$ (velocities are invariant) and hence $|\nabla\Phi|\mapsto\lambda^{-1}|\nabla\Phi|$. Then the kinetic density is cubic, uniquely up to normalization:
+\[
+h(u)\;=\;h(1)\,u^{3},\qquad\text{i.e.}\qquad \mathfrak{f}(x)\;=\;\tfrac23\,x^{3/2}\ \ (x\ll1)
+\]
+in \eqref{eq:Feff}, with deep-infrared kinetic density $|\nabla\Phi|^{3}/(12\pi G\anull)$.
+\end{lemma}
+
+\begin{proof}
+Under the scaling, $\int\dd^3x\,h(|\nabla\Phi|)\mapsto\lambda^{3}\!\int\dd^3x\,h(\lambda^{-1}|\nabla\Phi|)$; invariance for all $\lambda>0$ reads $h(\lambda^{-1}u)=\lambda^{-3}h(u)$, i.e.\ $h$ is positively homogeneous of degree three, and with $h(0)=0$ this forces $h(u)=h(1)\,u^{3}$ (set $\lambda=u$). Matching the normalization of \eqref{eq:Feff}: $\frac{\anull^{2}}{8\pi G}\cdot\frac23\big(|\nabla\Phi|^{2}/\anull^{2}\big)^{3/2}=|\nabla\Phi|^{3}/(12\pi G\anull)$.
+\end{proof}
+
+\begin{remark}[Status of the scale-invariance assumption]\label{rem:whyscale}
+Spacetime scale invariance is precisely Milgrom's characterization of the deep-MOND limit \cite{Milgrom2009}; the lemma is the corresponding uniqueness statement at the level of the static functional. Within the Nexus the assumption has a natural---but unproven---provenance: below the crossover, $T_g\ll T_{\rm dS}$, the modular dynamics of $R$ is dominated by the de Sitter bath, and once gradients are measured in units of $\anull$ no further scale survives on sub-horizon lengths, so the leading local functional should be scale-free. The logical chain is therefore: crossover heuristic $\Rightarrow$ scale \eqref{eq:a0}; scale invariance (assumption) $\Rightarrow$ unique cubic branch (Lemma~\ref{lem:scaleinv}). Neither step is yet a derivation from the microscopic $\C$; Limitation~6 applies. Independent quantum-gravity arguments for MOND-like behaviour below the de Sitter temperature were given by Smolin \cite{Smolin2017}.
+\end{remark}
+
+\begin{definition}[Effective infrared functional]\label{def:Feff}
+In the static weak-field regime, define
+\begin{equation}\label{eq:Feff}
+F[\Phi]\;=\;\int \dd^3x\;\Big[\frac{\anull^2}{8\pi G}\,\mathfrak{f}\!\Big(\frac{|\nabla\Phi|^2}{\anull^2}\Big)\;+\;\rho\,\Phi\Big],
+\qquad
+\mathfrak{f}(x)=\begin{cases} x, & x\gg1,\\[2pt] \tfrac23\,x^{3/2}, & x\ll1,\end{cases}
+\end{equation}
+with $\mathfrak{f}$ a fixed smooth monotone interpolation between the two pinned branches---Newtonian from Sec.~\ref{sec:geometry}, cubic from Lemma~\ref{lem:scaleinv}---and $\anull$ given by \eqref{eq:a0}; only the interpolation region is purely phenomenological.
+\end{definition}
+
+\begin{proposition}[Field equation]\label{prop:aqual}
+Stationarity of \eqref{eq:Feff} under compactly supported variations $\delta\Phi$ is equivalent to
+\begin{equation}\label{eq:aquallaw}
+\nabla\!\cdot\!\Big[\mu\Big(\tfrac{|\nabla\Phi|}{\anull}\Big)\,\nabla\Phi\Big]\;=\;4\pi G\rho,
+\qquad \mu(y)\;=\;\mathfrak{f}'(y^2),
+\end{equation}
+with $\mu\to1$ for $y\gg1$ (Newton/Einstein regime restored) and $\mu(y)=y$ for $y\ll1$.
+\end{proposition}
+
+\begin{proof}
+Varying \eqref{eq:Feff}: $\delta F=\int\dd^3x\,\big[\tfrac{\anull^2}{8\pi G}\mathfrak{f}'\cdot\tfrac{2\nabla\Phi\cdot\nabla\delta\Phi}{\anull^2}+\rho\,\delta\Phi\big]
+=\int\dd^3x\,\big[-\tfrac1{4\pi G}\nabla\!\cdot\!(\mathfrak{f}'\nabla\Phi)+\rho\big]\delta\Phi$,
+after integration by parts (boundary term vanishes for compact support). Vanishing for all $\delta\Phi$ gives \eqref{eq:aquallaw}. The limits of $\mu$ follow from \eqref{eq:Feff}: $\mathfrak{f}'(x)=1$ for $x\gg1$ and $\mathfrak{f}'(x)=x^{1/2}$ for $x\ll1$.
+\end{proof}
+
+Equation \eqref{eq:aquallaw} is precisely the AQUAL field equation of Bekenstein--Milgrom \cite{BekensteinMilgrom1984}, which realizes Milgrom's phenomenology \cite{Milgrom1983}. The Nexus adds two things that phenomenological MOND lacks: a \emph{provenance} (the complexity sector of \eqref{eq:nexusprinciple}) and a \emph{parameter-free scale} \eqref{eq:a0} tied to cosmology, with consequences in Sec.~\ref{sec:predictions}.
+
+\begin{theorem}[Flat rotation curves and the baryonic Tully--Fisher relation]\label{thm:btfr}
+Let $\rho$ be a bounded source of total baryonic mass $M$ and let $\Phi$ solve \eqref{eq:aquallaw} with spherical symmetry. Then for radii where $|\nabla\Phi|\ll\anull$,
+\[
+|\nabla\Phi|\;=\;\frac{\sqrt{GM\anull}}{r}\,,
+\qquad
+v_c^2(r)\;=\;r\,|\nabla\Phi|\;=\;\sqrt{GM\anull}\;=\;\mathrm{const},
+\qquad
+\boxed{\,v_c^4=GM\,\anull\,}.
+\]
+\end{theorem}
+
+\begin{proof}
+Integrate \eqref{eq:aquallaw} over a ball of radius $r$ containing the source and apply the divergence theorem: $4\pi r^2\,\mu\,|\nabla\Phi|=4\pi GM$, so $\mu(|\nabla\Phi|/\anull)\,|\nabla\Phi|=GM/r^2$. In the deep regime $\mu(y)=y$, hence $|\nabla\Phi|^2/\anull=GM/r^2$, giving $|\nabla\Phi|=\sqrt{GM\anull}/r$. The circular speed obeys $v_c^2/r=|\nabla\Phi|$, whence $v_c^2=\sqrt{GM\anull}$, independent of $r$.
+\end{proof}
+
+\subsection{Confronting the numbers}\label{sec:numbers}
+
+The radial-acceleration relation (RAR) measured across 153 SPARC galaxies \cite{MLS2016,Lelli2016} is a one-parameter curve with
+\[
+g_\dagger \;=\;(1.20\pm0.02\,[\mathrm{stat}]\pm0.24\,[\mathrm{syst}])\times10^{-10}\,\mathrm{m\,s^{-2}} .
+\]
+The Nexus scale \eqref{eq:a0} gives
+\[
+\eta_{\rm obs}\;=\;\frac{g_\dagger}{cH_0}\;=\;0.183\;\;(\text{Planck},\ H_0=67.4)\,,
+\qquad
+\eta_{\rm obs}\;=\;0.169\;\;(\text{SH0ES},\ H_0=73)\,.
+\]
+The crossover argument fixes $\eta$ only to order unity, and different order-unity derivations land in the same neighborhood: naive temperature matching $T_{\rm U}(\anull)=T_{\rm dS}$ gives $\eta=1$; identifying $\anull$ with the de Sitter temperature itself gives $\eta=1/2\pi=0.159$; Verlinde's elastic-medium argument yields $\eta=1/6\approx0.167$ \cite{Verlinde2017}, which in fact lands closest to observation. Given the $\pm20\%$ systematic on $g_\dagger$ and this spread, the correct statement is \emph{consistency at order unity}, not a precision hit; the coefficient is not derived here, and Limitation~6 applies to $\eta$ explicitly. What \emph{is} structural---independent of the coefficient---is the scaling $\anull\propto cH$ and its consequence: the numerical coincidence $\anull\sim cH_0$ was noted by Milgrom at the birth of MOND \cite{Milgrom1983}; in the Nexus it is not a coincidence but a consequence, and therefore---unlike in MOND, where $\anull$ is a constant of nature---it must run with the Hubble rate, on the reading defended in Sec.~\ref{sec:whichH}.
+
+\subsection{Dark energy (heuristic estimate, so labeled)}
+
+The complexity budget of the cosmological horizon, $S_{\rm dS}=A_H/4G$ with $A_H=4\pi(c/H)^2$, converts under \eqref{eq:nexusprinciple} into a residual vacuum term of order
+\[
+\rho_\Lambda\;\sim\;\beta\,\frac{3H^2}{8\pi G},\qquad \beta=\mathcal{O}(1),
+\]
+a scaling that keeps the vacuum and matter densities permanently comparable---dissolving the coincidence problem but, taken alone, also forbidding a dark-energy-dominated era: a constant $\beta$ with $\rho_\Lambda\propto H^2$ would merely rescale the matter era. A consistent implementation must reference the horizon itself, as in holographic dark-energy models \cite{Li2004}, generically yielding an equation of state $w(z)=-1+\epsilon(z)$ with $\epsilon>0$ slowly ``thawing''. We flag, without claiming credit, that current BAO analyses mildly prefer exactly this quadrant of $(w_0,w_a)$ \cite{DESI2024,DESI2025}. This subsection is an order-of-magnitude argument, not a derivation; we keep it because it is falsifiable (Prediction~\ref{pred:de}).
+
+\begin{remark}[Known hard cases]
+Galaxy clusters and the relative heights of the CMB acoustic peaks are quantitatively demanding for \emph{all} modified-inertia/elastic-gravity approaches \cite{FamaeyMcGaugh2012,Verlinde2017}; the Nexus does not escape this. Either the full functional \eqref{eq:nexusprinciple} supplies the missing cluster-scale binding through its relativistic completion, or the framework fails there. We list this prominently in Sec.~\ref{sec:limitations} rather than hiding it.
+\end{remark}
+
+\subsection{Which Hubble rate? Contemporaneous versus asymptotic}\label{sec:whichH}
+
+The complexity price $\alpha^{-1}$ of Postulate~\ref{post:nexus} was tied to ``the'' de Sitter temperature, but a universe with matter admits two inequivalent readings: \emph{(i)} the \emph{contemporaneous} apparent-horizon scale, $\alpha^{-1}\propto H(z)$, if the budget refers to the horizon entropy of the actual state at the given epoch; \emph{(ii)} the \emph{asymptotic} de Sitter temperature, $\alpha^{-1}\propto\sqrt{\Lambda/3}$, if it refers to the final equilibrium---effectively the choice made in \cite{Verlinde2017}. The two coincide today up to $\mathcal{O}(1)$ but differ in the past: reading (i) makes $g_\dagger$ run as $H(z)$; reading (ii) makes it constant. The budget argument behind \eqref{eq:nexusprinciple} refers to the entropy actually available to the state at the epoch in question, which selects (i); we adopt it and make it the headline falsifier (Prediction~\ref{pred:rar}). We flag honestly that this selection is an argument, not a theorem: branch (ii) is internally consistent, collapses phenomenologically onto \cite{Verlinde2017}, and is supported or refuted by exactly the opposite outcome of the same measurement. Either way the framework is testable; the data decide which branch, if any, survives.
+
+\subsection{Relation to prior work}\label{sec:prior}
+
+The idea that the Einstein equations respond to \emph{varying complexity} is due to Czech \cite{Czech2018}, who promoted the entanglement first law of \cite{FGHMV2014} to a complexity statement; Susskind related gravitational attraction to complexity growth \cite{Susskind2018}, and Brown--Susskind established the second-law behavior of complexity \cite{BrownSusskind2018} on which our ``budget'' language implicitly relies; Smolin anticipated MOND-like dynamics below the de Sitter temperature on independent quantum-gravity grounds \cite{Smolin2017}; and the characterization of the deep-MOND limit by spacetime scale invariance is Milgrom's \cite{Milgrom2009}, which Lemma~\ref{lem:scaleinv} imports as the structural assumption of the infrared sector. The architecture of this section---an area-law elastic response plus a volume-law contribution activating below $cH_0$---closely parallels Verlinde's emergent-gravity construction \cite{Verlinde2017}. Relative to this prior art, the present framework adds three things: the packaging of the area and volume sectors into the single stationarity statement \eqref{eq:nexusprinciple} (with Postulate~\ref{post:area} explicitly separated); the complexity provenance of the infrared scale with its \emph{contemporaneous} $H(z)$ anchoring and the resulting falsifier (Prediction~\ref{pred:rar}); and the code-automorphism formulation of the gauge sector (Conj.~\ref{conj:sm}). The overlap is acknowledged plainly; the novelty budget of this paper is concentrated in those three items.
+
+\section{Falsifiable predictions}\label{sec:predictions}
+
+A framework at this stage earns its keep by exposing kill switches. We list five, ordered by decisiveness, with one caveat stated up front: three of them (Predictions~\ref{pred:dm}, \ref{pred:bmv}, \ref{pred:li}) are necessary consequences shared with the broader emergent-gravity class rather than Nexus-specific signatures; the discriminating power is concentrated in Prediction~\ref{pred:rar} and, partially, Prediction~\ref{pred:de}.
+
+\begin{prediction}[Redshift evolution of the acceleration scale]\label{pred:rar}
+Since $\anull=\eta cH$ is set by the \emph{contemporaneous} Hubble rate,
+\[
+g_\dagger(z)\;=\;\eta\,c\,H(z)\;=\;g_\dagger(0)\,E(z),\qquad E(z)=\sqrt{\Omega_m(1+z)^3+\Omega_\Lambda}\,,
+\]
+so $g_\dagger(z{=}2)\simeq 3.0\,g_\dagger(0)\simeq3.6\times10^{-10}\,\mathrm{m\,s^{-2}}$ (Planck parameters). Disk kinematics at $z\gtrsim1$ must show the RAR bend migrating upward accordingly; particle dark matter predicts \emph{no} such universal migration. The existing record must be engaged rather than cited selectively, and it is mixed. KMOS$^{3\rm D}$-era kinematics found falling outer rotation curves and strongly baryon-dominated disks at $z\approx0.6$--$2.6$ \cite{Genzel2017,Lang2017}: at face value these are dispersion-supported systems whose interpretation is dominated by pressure-support (asymmetric-drift) corrections rather than clean $g_\dagger$ measurements, but taken naively they point \emph{opposite} to an enhanced $g_\dagger$. More recent dedicated RAR work at intermediate redshift reports an \emph{increasing} acceleration scale: MUSE-DARK~III finds $\anull(z{\sim}1)=2.38^{+0.12}_{-0.10}\times10^{-10}\,\mathrm{m\,s^{-2}}$ \cite{MUSEDARK}, to be compared with the contemporaneous-branch expectation $g_\dagger(0)\,E(1)\simeq2.15\times10^{-10}\,\mathrm{m\,s^{-2}}$ (Planck parameters)---agreement at the ${\sim}10\%$ level, with two caveats: the best-fit \emph{linear} growth rate reported there is steeper than $E(z)$, and the sample systematics differ from SPARC. Systematics---pressure support, stacking, tracer choice---currently dominate both directions. The prediction therefore stands as a sharp target rather than a settled confrontation: a robust, systematics-controlled non-evolution of $g_\dagger$ at $z\approx2$ falsifies the contemporaneous branch (Sec.~\ref{sec:whichH}); a confirmed $E(z)$ scaling is very hard for particle dark matter to mimic.
+\end{prediction}
+
+\begin{prediction}[Gravitationally induced entanglement]\label{pred:bmv}
+Because the gravitational field \emph{is} entanglement structure, gravity must be able to entangle. In Bose et al./Marletto--Vedral protocols \cite{Bose2017,MarlettoVedral2017} with $m\sim10^{-14}\,$kg, branch separation $d\sim2\times10^{-4}\,$m and coherence time $\tau\sim2.5\,$s, the accumulated phase is
+\[
+\varphi\;\simeq\;\frac{Gm^2\tau}{\hbar\,d}\;\approx\;0.8\;\mathrm{rad}\;=\;\mathcal{O}(1),
+\]
+yielding a detectable entanglement witness in principle. We temper the optimism of the first version of this manuscript: preparing $10^{-14}\,$kg superpositions with seconds of coherence is well beyond current experimental art, so this falsifier is decisive but not near-term. Observation of gravitationally induced \emph{collapse} instead (Di\'osi--Penrose type \cite{Penrose1996}) falsifies the Nexus outright; parts of the DP parameter space are already disfavored \cite{Donadi2021}.
+\end{prediction}
+
+\begin{prediction}[Permanent null results in dark-matter direct detection]\label{pred:dm}
+There is no dark-matter particle. XENONnT/LZ/DARWIN and the axion program must return null results indefinitely. A single confirmed direct detection falsifies the framework immediately and cleanly.
+\end{prediction}
+
+\begin{prediction}[Thawing dark energy]\label{pred:de}
+The horizon-budget argument of Sec.~\ref{sec:dark} requires $w(z)=-1+\epsilon(z)$, $\epsilon>0$, growing toward late times: the $(w_0>-1,\;w_a<0)$ quadrant, the direction of current DESI BAO hints \cite{DESI2024,DESI2025}. A subtlety must be stated rather than glossed: the current CPL best fits ($w_0\approx-0.75$, $w_a\approx-0.86$) formally cross $w=-1$ near $z\approx0.4$, i.e.\ the \emph{parametrized} best fit is phantom in the past, which a literal reading of this prediction excludes. Thawing (non-phantom) histories fit the same data comparably well, and a parametrization-level crossing is not yet a measurement of phantom behavior; the statement here concerns the effective equation of state of the horizon-budget sector. The clean falsifier is robust, parametrization-independent phantom behavior; the clean support is a confirmed thawing track. A future sharpening to exactly $w\equiv-1$ at the $|1+w|<10^{-2}$ level would also remove this prediction's support.
+\end{prediction}
+
+\begin{prediction}[Exact Lorentz invariance]\label{pred:li}
+The emergent metric is built from the state (Def.~\ref{def:distance}), not from a background lattice; the construction contains no preferred frame, and the code structure protects the lightcone exactly. Hence: no energy-dependent photon dispersion at any order accessible to astrophysics. Existing bounds (e.g.\ $E_{\rm QG,1}>1.2\,E_{\rm Planck}$ from GRB~090510 \cite{Fermi2009}) must never be violated. Any confirmed Lorentz violation falsifies the Nexus, and simultaneously distinguishes it from discreteness-based quantum-gravity scenarios that permit such violations. (We presume here the architectural argument flagged as Limitation~1; until exact emergent Lorentz invariance is derived, this prediction has the logical status of a consistency requirement rather than a theorem-backed consequence.)
+\end{prediction}
+
+\section{Limitations and open problems}\label{sec:limitations}
+
+Honesty about status is part of the method. The following are open and essential.
+
+\begin{enumerate}
+\item \textbf{Lorentz invariance from the graph.} Prediction~\ref{pred:li} is currently an architectural argument, not a theorem. Proving that the informational metric of a generic geometric state flows to an exactly Lorentz-invariant continuum is the hardest single problem of the program (as it is for all discrete approaches).
+\item \textbf{Conjecture~\ref{conj:sm}.} Nothing in this paper derives $SU(3)\times SU(2)\times U(1)$, the chiral representation content, three generations, or any Yukawa coupling. We have given the conjecture a precise formulation; that is all.
+\item \textbf{Relativistic completion of the infrared sector.} Definition~\ref{def:Feff} is static and weak-field. A covariant completion (the analogue of TeVeS-type or Verlinde-type embeddings) is required before cluster lensing and CMB physics can be computed, and those are exactly the regimes where MOND-like phenomenology historically struggles \cite{FamaeyMcGaugh2012}.
+\item \textbf{Dynamical dark energy.} Sec.~\ref{sec:dark} gives scaling, not dynamics; the horizon-referenced implementation must be derived from \eqref{eq:nexusprinciple}, not chosen.
+\item \textbf{de Sitter, not anti-de Sitter.} The sharpest available theorems (RT, code structure) live in AdS/CFT; our universe does not. Transplanting them is plausible (and partially done in \cite{Jacobson2016,CCM2017}) but unfinished.
+\item \textbf{Constants---and the definition of $\C$ itself.} $\xi$, $I_0$, $\eta$, $\beta$, and the interpolation $\mathfrak{f}$ are parametrized, not computed. Worse: Nielsen complexity is scheme-dependent (gate set, penalty metric, reference state, tolerance) \cite{Nielsen2006,BrownSusskind2018}, so an \emph{exact} stationarity principle over $\C$ is not yet well-posed---Postulate~\ref{post:nexus} is currently meaningful only up to a choice of scheme, and demonstrating scheme-independence of its consequences (or fixing the scheme from first principles) is an essential open problem. A theory of everything computes its constants \emph{and} fixes its definitions; a framework, so far, does neither.
+\end{enumerate}
+
+\section{Conclusion}\label{sec:conclusion}
+
+We have assembled, from theorems scattered across quantum information theory and gravitational physics, a variational principle \eqref{eq:nexusprinciple} \emph{plus} one structural input (Postulate~\ref{post:area}) from which: kinematic locality is automatic (Prop.~\ref{prop:locality}, Remark~\ref{rem:circular}); the Einstein equations follow in the entanglement sector (Thms.~\ref{thm:firstlaw}--\ref{thm:einstein}, with the bookkeeping of Remark~\ref{rem:bookkeeping}); gauge structure appears as code redundancy, exactly realized in a minimal example (Lemma~\ref{lem:qutrit}); and the dark sector is \emph{modeled}---not derived---by the complexity sector, with an order-unity acceleration scale $\anull=\eta cH$ consistent with observation (Sec.~\ref{sec:numbers}) and, on the contemporaneous-horizon reading of Sec.~\ref{sec:whichH}, required to run with redshift (Prediction~\ref{pred:rar}).
+
+If the predictions of Sec.~\ref{sec:predictions} survive---in particular the redshift evolution of $g_\dagger$ and gravitationally induced entanglement---the Nexus reading becomes compelling: spacetime, forces, and matter as the error-corrected, complexity-priced self-description of a single quantum state. If they do not survive, the framework dies the honorable death that distinguishes science from storytelling. Either outcome is progress; only the measurements can start a new era, and we have tried to make ourselves maximally vulnerable to them.
+
+\section*{Acknowledgments and integrity statement}
+
+This manuscript was drafted in a single exploratory session as a deliberately ambitious synthesis exercise, and revised (version~2) in response to an adversarial referee report; the report and a point-by-point response accompany the source. It has not been peer reviewed by a journal. It was developed in close collaboration with Claude (Fable~5, Anthropic), which drafted text, proofs, and the numerical companion under the author's direction; consistent with arXiv and APS authorship policies, the AI system is credited here rather than listed as an author. All load-bearing prior results are cited to their authors (Jacobson; Ryu--Takayanagi; Van Raamsdonk; Faulkner, Guica, Hartman, Myers, Van Raamsdonk; Almheiri, Dong, Harlow; Harlow, Ooguri; Wolf, Verstraete, Hastings, Cirac; Casini, Huerta, Myers; Bekenstein, Milgrom; McGaugh, Lelli, Schombert; Verlinde; Czech; Brown, Susskind; Cao, Carroll, Michalakis; and others as cited). The novel elements---the specific combination \eqref{eq:nexusprinciple} with the explicitly separated area input of Postulate~\ref{post:area}, the complexity-crossover provenance of $\anull$ with its $H(z)$ scaling and the scale-invariance pinning of the infrared branch (Lemma~\ref{lem:scaleinv}), the exact finite gauge group of the minimal code with its representation-changing Gauss operators (Remark~\ref{rem:gaugegroup}), and Conjecture~\ref{conj:sm}---are proved where proof is possible and labeled as assumptions or conjectures where it is not. Proofs given in full (Thm.~\ref{thm:firstlaw}, Prop.~\ref{prop:locality}, Lemma~\ref{lem:scaleinv}, Prop.~\ref{prop:aqual}, Thm.~\ref{thm:btfr}, Lemma~\ref{lem:qutrit} with Remark~\ref{rem:gaugegroup}, Appendices~\ref{app:klein}--\ref{app:qutrit}) are elementary and self-contained; the reader is invited to check every line.
+
+\appendix
+
+\section{Klein's inequality}\label{app:klein}
+
+\begin{theorem}[Nonnegativity and faithfulness of relative entropy]\label{thm:klein}
+For density operators $\rho,\sigma$ on a finite-dimensional Hilbert space with $\mathrm{supp}\,\rho\subseteq\mathrm{supp}\,\sigma$,
+\[
+S(\rho\|\sigma)\;=\;\Tr\rho(\ln\rho-\ln\sigma)\;\ge\;0,
+\]
+with equality if and only if $\rho=\sigma$.
+\end{theorem}
+
+\begin{proof}
+Diagonalize $\rho=\sum_i p_i\ketbra{i}{i}$ and $\sigma=\sum_a q_a\ketbra{a}{a}$, and set $c_{ia}=|\braket{i}{a}|^2$, which is doubly stochastic: $\sum_a c_{ia}=\sum_i c_{ia}=1$. Then
+\[
+S(\rho\|\sigma)\;=\;\sum_i p_i\ln p_i\;-\;\sum_{i,a} p_i\,c_{ia}\ln q_a .
+\]
+By concavity of the logarithm and Jensen's inequality, $\sum_a c_{ia}\ln q_a\le\ln r_i$ with $r_i:=\sum_a c_{ia}q_a$, $\sum_i r_i=1$. Hence
+\[
+S(\rho\|\sigma)\;\ge\;\sum_i p_i\ln\frac{p_i}{r_i}\;\ge\;0,
+\]
+the last step being the classical Gibbs inequality ($\ln t\le t-1$ applied to $t=r_i/p_i$). Equality forces $p_i=r_i$ for all $i$ and equality in Jensen, i.e.\ for each $i$ the $q_a$ are constant on the support of $c_{ia}$; together these force the spectral projectors to align and the spectra to coincide, hence $\rho=\sigma$.
+\end{proof}
+
+\section{Pinsker's inequality and the correlation bound}\label{app:wvhc}
+
+\begin{theorem}[Pinsker; see e.g.\ \cite{HiaiPetz}]\label{thm:pinsker}
+$S(\rho\|\sigma)\ \ge\ \tfrac12\,\|\rho-\sigma\|_1^2$, where $\|X\|_1=\Tr\sqrt{X^\dagger X}$.
+\end{theorem}
+
+\begin{theorem}[Correlation bound \cite{WVHC}]
+For observables $O_A,O_B$ supported on disjoint subsystems $A,B$ of a state $\rho_{AB}$,
+\[
+I(A{:}B)\;\ge\;\frac{\big(\langle O_AO_B\rangle-\langle O_A\rangle\langle O_B\rangle\big)^2}{2\,\|O_A\|^2\,\|O_B\|^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $\Delta:=\rho_{AB}-\rho_A\otimes\rho_B$. The connected correlator is $\langle O_AO_B\rangle_c=\Tr[\Delta\,(O_A\otimes O_B)]$, so by H\"older's inequality for Schatten norms,
+\[
+|\langle O_AO_B\rangle_c|\;\le\;\|O_A\otimes O_B\|_\infty\,\|\Delta\|_1\;=\;\|O_A\|\,\|O_B\|\,\|\Delta\|_1 .
+\]
+By Theorem~\ref{thm:pinsker} applied to $I(A{:}B)=S(\rho_{AB}\|\rho_A\otimes\rho_B)$, $\|\Delta\|_1\le\sqrt{2I(A{:}B)}$. Combining and squaring gives the claim.
+\end{proof}
+
+\section{Explicit computations for the three-qutrit code}\label{app:qutrit}
+
+\begin{proof}[Proof of Lemma~\ref{lem:qutrit}]
+\textbf{(i)} For basis code states, $\Tr_{23}\ketbra{\bar\imath}{\bar\imath}=\tfrac13(\ketbra00+\ketbra11+\ketbra22)=\tfrac13\one$ by inspection of \eqref{eq:code}. For coherences, use $\Tr_{23}\ketbra{abc}{def}=\ketbra{a}{d}\,\delta_{be}\delta_{cf}$: every pair of terms in $\ketbra{\bar\imath}{\bar\jmath}$ with $i\ne j$ has $(b,c)\ne(e,f)$, so $\Tr_{23}\ketbra{\bar\imath}{\bar\jmath}=0$. Hence $\rho_1=\tfrac13\one$ for \emph{every} code state, and by the cyclic symmetry of \eqref{eq:code} the same holds for $\rho_2,\rho_3$.
+
+\textbf{(ii)} Let $\bar X^{(23)}=\one\otimes X\otimes X^2$, acting as $\ket{j_1 j_2 j_3}\mapsto\ket{j_1,\,j_2{+}1,\,j_3{+}2}$ (mod 3). Then
+\[
+\ket{000}\mapsto\ket{012},\quad \ket{111}\mapsto\ket{120},\quad \ket{222}\mapsto\ket{201}
+\;\;\Rightarrow\;\; \ket{\bar0}\mapsto\ket{\bar1};
+\]
+\[
+\ket{012}\mapsto\ket{021},\quad \ket{120}\mapsto\ket{102},\quad \ket{201}\mapsto\ket{210}
+\;\;\Rightarrow\;\; \ket{\bar1}\mapsto\ket{\bar2};
+\]
+\[
+\ket{021}\mapsto\ket{000},\quad \ket{102}\mapsto\ket{111},\quad \ket{210}\mapsto\ket{222}
+\;\;\Rightarrow\;\; \ket{\bar2}\mapsto\ket{\bar0}.
+\]
+So $\bar X^{(23)}$ implements $\bar X$ on $\Hs_{\rm code}$. For $\bar Z^{(23)}=\one\otimes Z^2\otimes Z$, each basis term of $\ket{\bar\imath}$ acquires $\omega^{2j_2+j_3}$: on $\ket{\bar0}$ the exponents are $2\cdot0+0,\,2\cdot1+1,\,2\cdot2+2\equiv0\ (\mathrm{mod}\ 3)$; on $\ket{\bar1}$: $2\cdot1+2,\,2\cdot2+0,\,2\cdot0+1\equiv1$; on $\ket{\bar2}$: $2\cdot2+1,\,2\cdot0+2,\,2\cdot1+0\equiv2$. Hence $\bar Z^{(23)}\ket{\bar\imath}=\omega^{i}\ket{\bar\imath}$ as required. Since the code states \eqref{eq:code} are invariant under cyclic permutation of the three factors, conjugating by the cyclic shift yields representations on the pairs $(1,2)$ and $(3,1)$. As $\{\bar X,\bar Z\}$ generate the full logical Weyl algebra, every logical operator has a representation on any two factors.
+
+\textbf{(iii)} The inclusion $\Hs_{\rm code}\subseteq\ker G_X\cap\ker G_Z$ is immediate: on code states both representations act as the same logical operator, so $(\bar X^{(12)}-\bar X^{(23)})\ket{\bar\psi}=\bar X\ket{\bar\psi}-\bar X\ket{\bar\psi}=0$, and likewise for $G_Z$.
+
+For the converse, note first that the cyclic invariance of \eqref{eq:code} gives the explicit pair-$(1,2)$ representations $\bar X^{(12)}=X\otimes X^2\otimes\one$ and $\bar Z^{(12)}=Z^2\otimes Z\otimes\one$, verified exactly as in (ii). Now $G_X\psi=0$ iff $(X\otimes X^2\otimes\one)\psi=(\one\otimes X\otimes X^2)\psi$, i.e.\ iff $\psi$ is fixed by
+\[
+(\one\otimes X\otimes X^2)^{-1}(X\otimes X^2\otimes\one)\;=\;X\otimes X\otimes X
+\]
+(using $X^{-1}=X^{2}$ for qutrit Weyl operators); equivalently, as operator identities on all of $\Hs$, $\bar X^{(12)}=\bar X^{(23)}\,X^{\otimes3}$ and $\bar Z^{(12)}=\bar Z^{(23)}\,(Z^{\otimes3})^{2}$---the multiplicative form used in Remark~\ref{rem:gaugegroup}. Likewise $G_Z\psi=0$ iff $\psi$ is fixed by $(\one\otimes Z^2\otimes Z)^{-1}(Z^2\otimes Z\otimes\one)=Z^2\otimes Z^2\otimes Z^2=(Z\otimes Z\otimes Z)^{2}$. The two unitaries commute (the $\omega$-phases from $XZ$ reordering cancel across the three factors), so the joint kernel of $\{G_X,G_Z\}$ is the joint fixed space of $\{X^{\otimes3},(Z^{\otimes3})^2\}$. Since $(Z\otimes Z\otimes Z)^2\ket{abc}=\omega^{2(a+b+c)}\ket{abc}$ and $2$ is invertible mod $3$, its fixed space is $\mathrm{span}\{\ket{abc}:a{+}b{+}c\equiv0\ (\mathrm{mod}\ 3)\}$, of dimension $9$. On this space $X\otimes X\otimes X$ permutes the basis in exactly three orbits,
+\[
+\{000,111,222\},\qquad\{012,120,201\},\qquad\{021,102,210\},
+\]
+and its fixed vectors are the normalized orbit sums---precisely the three states \eqref{eq:code}. Hence
+\[
+\ker G_X\cap\ker G_Z\;=\;\Hs_{\rm code},
+\]
+of dimension three (equivalently: the stacked constraint matrix has rank $24=27-3$); adding the constraints of the third pair changes nothing, since their fixed-space conditions are generated by the two above. The differences are thus constraints whose solution set is exactly the physical subspace, generated by operators with no logical content.
+\end{proof}
+
+\begin{thebibliography}{99}\small
+
+\bibitem{Jacobson1995} T. Jacobson, ``Thermodynamics of spacetime: The Einstein equation of state,'' Phys.\ Rev.\ Lett.\ \textbf{75}, 1260 (1995), gr-qc/9504004.
+
+\bibitem{FGHMV2014} T. Faulkner, M. Guica, T. Hartman, R. C. Myers, M. Van Raamsdonk, ``Gravitation from entanglement in holographic CFTs,'' JHEP \textbf{03} (2014) 051, arXiv:1312.7856.
+
+\bibitem{Jacobson2016} T. Jacobson, ``Entanglement equilibrium and the Einstein equation,'' Phys.\ Rev.\ Lett.\ \textbf{116}, 201101 (2016), arXiv:1505.04753.
+
+\bibitem{RT2006} S. Ryu, T. Takayanagi, ``Holographic derivation of entanglement entropy from AdS/CFT,'' Phys.\ Rev.\ Lett.\ \textbf{96}, 181602 (2006), hep-th/0603001.
+
+\bibitem{VanRaamsdonk2010} M. Van Raamsdonk, ``Building up spacetime with quantum entanglement,'' Gen.\ Rel.\ Grav.\ \textbf{42}, 2323 (2010), arXiv:1005.3035.
+
+\bibitem{ER-EPR} J. Maldacena, L. Susskind, ``Cool horizons for entangled black holes,'' Fortsch.\ Phys.\ \textbf{61}, 781 (2013), arXiv:1306.0533.
+
+\bibitem{ADH2015} A. Almheiri, X. Dong, D. Harlow, ``Bulk locality and quantum error correction in AdS/CFT,'' JHEP \textbf{04} (2015) 163, arXiv:1411.7041.
+
+\bibitem{HarlowOoguri} D. Harlow, H. Ooguri, ``Symmetries in quantum field theory and quantum gravity,'' Commun.\ Math.\ Phys.\ \textbf{383}, 1669 (2021), arXiv:1810.05338.
+
+\bibitem{Swingle2012} B. Swingle, ``Entanglement renormalization and holography,'' Phys.\ Rev.\ D \textbf{86}, 065007 (2012), arXiv:0905.1317.
+
+\bibitem{CCM2017} C. Cao, S. M. Carroll, S. Michalakis, ``Space from Hilbert space: Recovering geometry from bulk entanglement,'' Phys.\ Rev.\ D \textbf{95}, 024031 (2017), arXiv:1606.08444.
+
+\bibitem{WVHC} M. M. Wolf, F. Verstraete, M. B. Hastings, J. I. Cirac, ``Area laws in quantum systems: Mutual information and correlations,'' Phys.\ Rev.\ Lett.\ \textbf{100}, 070502 (2008), arXiv:0704.3906.
+
+\bibitem{CHM2011} H. Casini, M. Huerta, R. C. Myers, ``Towards a derivation of holographic entanglement entropy,'' JHEP \textbf{05} (2011) 036, arXiv:1102.0440.
+
+\bibitem{BCHM2013} D. D. Blanco, H. Casini, L.-Y. Hung, R. C. Myers, ``Relative entropy and holography,'' JHEP \textbf{08} (2013) 060, arXiv:1305.3182.
+
+\bibitem{IyerWald1994} V. Iyer, R. M. Wald, ``Some properties of Noether charge and a proposal for dynamical black hole entropy,'' Phys.\ Rev.\ D \textbf{50}, 846 (1994), gr-qc/9403028.
+
+\bibitem{Bousso1999} R. Bousso, ``A covariant entropy conjecture,'' JHEP \textbf{07} (1999) 004, hep-th/9905177.
+
+\bibitem{Bekenstein1973} J. D. Bekenstein, ``Black holes and entropy,'' Phys.\ Rev.\ D \textbf{7}, 2333 (1973).
+
+\bibitem{Hawking1975} S. W. Hawking, ``Particle creation by black holes,'' Commun.\ Math.\ Phys.\ \textbf{43}, 199 (1975).
+
+\bibitem{Unruh1976} W. G. Unruh, ``Notes on black hole evaporation,'' Phys.\ Rev.\ D \textbf{14}, 870 (1976).
+
+\bibitem{GibbonsHawking1977} G. W. Gibbons, S. W. Hawking, ``Cosmological event horizons, thermodynamics, and particle creation,'' Phys.\ Rev.\ D \textbf{15}, 2738 (1977).
+
+\bibitem{Nielsen2006} M. A. Nielsen, M. R. Dowling, M. Gu, A. C. Doherty, ``Quantum computation as geometry,'' Science \textbf{311}, 1133 (2006), quant-ph/0603161.
+
+\bibitem{BrownEtAl2016} A. R. Brown, D. A. Roberts, L. Susskind, B. Swingle, Y. Zhao, ``Holographic complexity equals bulk action?,'' Phys.\ Rev.\ Lett.\ \textbf{116}, 191301 (2016), arXiv:1509.07876.
+
+\bibitem{Lloyd2000} S. Lloyd, ``Ultimate physical limits to computation,'' Nature \textbf{406}, 1047 (2000), quant-ph/9908043.
+
+\bibitem{Verlinde2011} E. Verlinde, ``On the origin of gravity and the laws of Newton,'' JHEP \textbf{04} (2011) 029, arXiv:1001.0785.
+
+\bibitem{Verlinde2017} E. Verlinde, ``Emergent gravity and the dark universe,'' SciPost Phys.\ \textbf{2}, 016 (2017), arXiv:1611.02269.
+
+\bibitem{Milgrom1983} M. Milgrom, ``A modification of the Newtonian dynamics as a possible alternative to the hidden mass hypothesis,'' Astrophys.\ J.\ \textbf{270}, 365 (1983).
+
+\bibitem{BekensteinMilgrom1984} J. Bekenstein, M. Milgrom, ``Does the missing mass problem signal the breakdown of Newtonian gravity?,'' Astrophys.\ J.\ \textbf{286}, 7 (1984).
+
+\bibitem{Milgrom2009} M. Milgrom, ``The MOND limit from spacetime scale invariance,'' Astrophys.\ J.\ \textbf{698}, 1630 (2009), arXiv:0810.4065.
+
+\bibitem{MLS2016} S. S. McGaugh, F. Lelli, J. M. Schombert, ``Radial acceleration relation in rotationally supported galaxies,'' Phys.\ Rev.\ Lett.\ \textbf{117}, 201101 (2016), arXiv:1609.05917.
+
+\bibitem{Lelli2016} F. Lelli, S. S. McGaugh, J. M. Schombert, ``SPARC: Mass models for 175 disk galaxies with Spitzer photometry and accurate rotation curves,'' Astron.\ J.\ \textbf{152}, 157 (2016), arXiv:1606.09251.
+
+\bibitem{FamaeyMcGaugh2012} B. Famaey, S. McGaugh, ``Modified Newtonian dynamics (MOND): Observational phenomenology and relativistic extensions,'' Living Rev.\ Rel.\ \textbf{15}, 10 (2012), arXiv:1112.3960.
+
+\bibitem{Bose2017} S. Bose et al., ``Spin entanglement witness for quantum gravity,'' Phys.\ Rev.\ Lett.\ \textbf{119}, 240401 (2017), arXiv:1707.06050.
+
+\bibitem{MarlettoVedral2017} C. Marletto, V. Vedral, ``Gravitationally induced entanglement between two massive particles is sufficient evidence of quantum effects in gravity,'' Phys.\ Rev.\ Lett.\ \textbf{119}, 240402 (2017), arXiv:1707.06036.
+
+\bibitem{Penrose1996} R. Penrose, ``On gravity's role in quantum state reduction,'' Gen.\ Rel.\ Grav.\ \textbf{28}, 581 (1996).
+
+\bibitem{Donadi2021} S. Donadi et al., ``Underground test of gravity-related wave function collapse,'' Nature Phys.\ \textbf{17}, 74 (2021).
+
+\bibitem{Li2004} M. Li, ``A model of holographic dark energy,'' Phys.\ Lett.\ B \textbf{603}, 1 (2004), hep-th/0403127.
+
+\bibitem{DESI2024} DESI Collaboration, ``DESI 2024 VI: Cosmological constraints from the measurements of baryon acoustic oscillations,'' arXiv:2404.03002.
+
+\bibitem{DESI2025} DESI Collaboration, ``DESI DR2 results II: Measurements of baryon acoustic oscillations and dark energy constraints,'' arXiv:2503.14738.
+
+\bibitem{Fermi2009} A. A. Abdo et al.\ (Fermi-LAT/GBM), ``A limit on the variation of the speed of light arising from quantum gravity effects,'' Nature \textbf{462}, 331 (2009).
+
+\bibitem{HiaiPetz} F. Hiai, D. Petz, \emph{Introduction to Matrix Analysis and Applications}, Springer (2014).
+
+\bibitem{LiebRobinson1972} E. H. Lieb, D. W. Robinson, ``The finite group velocity of quantum spin systems,'' Commun.\ Math.\ Phys.\ \textbf{28}, 251 (1972).
+
+\bibitem{Araki1976} H. Araki, ``Relative entropy of states of von Neumann algebras,'' Publ.\ Res.\ Inst.\ Math.\ Sci.\ Kyoto \textbf{11}, 809 (1976).
+
+\bibitem{Czech2018} B. Czech, ``Einstein equations from varying complexity,'' Phys.\ Rev.\ Lett.\ \textbf{120}, 031601 (2018), arXiv:1706.00965.
+
+\bibitem{Susskind2018} L. Susskind, ``Why do things fall?,'' arXiv:1802.01198.
+
+\bibitem{BrownSusskind2018} A. R. Brown, L. Susskind, ``Second law of quantum complexity,'' Phys.\ Rev.\ D \textbf{97}, 086015 (2018), arXiv:1701.01107.
+
+\bibitem{Smolin2017} L. Smolin, ``MOND as a regime of quantum gravity,'' Phys.\ Rev.\ D \textbf{96}, 083523 (2017), arXiv:1704.00780.
+
+\bibitem{Genzel2017} R. Genzel et al., ``Strongly baryon-dominated disk galaxies at the peak of galaxy formation ten billion years ago,'' Nature \textbf{543}, 397 (2017).
+
+\bibitem{Lang2017} P. Lang et al., ``Falling rotation curves of star-forming galaxies at $0.6\lesssim z\lesssim 2.6$ probed with KMOS$^{3\rm D}$ and SINS/zC-SINF,'' Astrophys.\ J.\ \textbf{840}, 92 (2017), arXiv:1703.05491.
+
+\bibitem{MUSEDARK} B. I. Ciocan et al.\ (MUSE-DARK), ``MUSE-DARK III: The evolution of the radial acceleration relation at intermediate redshifts,'' Astron.\ Astrophys.\ \textbf{709}, L16 (2026).
+
+\end{thebibliography}
+
+\end{document}

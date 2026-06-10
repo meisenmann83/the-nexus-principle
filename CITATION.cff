@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use or discuss this work, please cite it as below."
+title: "The Nexus Principle: Emergent Spacetime, Gauge Redundancy, and the Dark Sector from Stationarity of Entanglement and Complexity"
+authors:
+  - family-names: "Klüppel"
+    given-names: "Marco"
+version: "2.1"
+date-released: "2026-06-10"
+license: CC-BY-4.0
+repository-code: "https://github.com/meisenmann83/the-nexus-principle"
+keywords:
+  - emergent gravity
+  - entanglement
+  - quantum error correction
+  - circuit complexity
+  - MOND
+  - radial acceleration relation
+  - dark energy

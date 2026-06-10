@@ -1,0 +1,22 @@
+{
+  "title": "The Nexus Principle: Emergent Spacetime, Gauge Redundancy, and the Dark Sector from Stationarity of Entanglement and Complexity",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Exploratory theoretical synthesis (preprint, v2.1): spacetime geometry, gauge interactions, and the dark sector as emergent features of the quantum-informational structure of a single state. Two postulates (a stationarity principle over entanglement entropy, modular energy, and circuit complexity; plus an area-law generalized entropy), with everything derived versus posited explicitly separated. Includes: the exact &#8484;&#8323;&times;&#8484;&#8323; gauge structure of the three-qutrit code with representation-changing Gauss operators; a scale-invariance uniqueness lemma pinning the deep-infrared AQUAL branch; and the falsifiable, coefficient-free prediction g&dagger;(z)/g&dagger;(0)=H(z)/H&#8320;, confronted with current high-redshift kinematics (Genzel 2017; Lang 2017; MUSE-DARK III 2026). The adversarial referee report and the point-by-point response are published with the source, together with a numerical companion (toy_nexus.py) reconstructing emergent ring geometry from entanglement data alone. Drafted and revised in collaboration with Claude (Fable 5, Anthropic), credited per arXiv/APS policy in the acknowledgments.</p>",
+  "creators": [
+    {
+      "name": "Klüppel, Marco"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "version": "2.1",
+  "keywords": [
+    "emergent gravity",
+    "entanglement",
+    "quantum error correction",
+    "circuit complexity",
+    "MOND",
+    "radial acceleration relation",
+    "dark energy"
+  ]
+}
