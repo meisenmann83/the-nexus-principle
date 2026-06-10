@@ -6,6 +6,7 @@ authors:
     given-names: "Marco"
 version: "2.1"
 date-released: "2026-06-10"
+doi: 10.5281/zenodo.20633160
 license: CC-BY-4.0
 repository-code: "https://github.com/meisenmann83/the-nexus-principle"
 keywords:

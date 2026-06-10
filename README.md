@@ -4,6 +4,8 @@
 
 Marco Klüppel · Preprint, v2.1 (June 10, 2026) · Not peer-reviewed by a journal
 
+[![DOI](https://zenodo.org/badge/1265463838.svg)](https://doi.org/10.5281/zenodo.20633160)
+
 ---
 
 This is an exploratory theoretical synthesis. It assembles results from quantum information theory and gravitational physics — entanglement-equilibrium derivations of the Einstein equations (Jacobson; Faulkner et al.), gauge structure as quantum-error-correction redundancy (Almheiri–Dong–Harlow; Harlow–Ooguri), and complexity-based approaches to gravity (Czech; Susskind; Verlinde; Smolin) — into a two-postulate framework, proves what can be proved at that level, and labels everything else explicitly as assumption, heuristic, or conjecture.
@@ -55,4 +57,18 @@ The manuscript was drafted and revised in close collaboration with Claude (Fable
 
 ## Cite
 
-See `CITATION.cff`. A versioned DOI via Zenodo will be added here after the first archived release.
+Archived on Zenodo: version DOI [10.5281/zenodo.20633161](https://doi.org/10.5281/zenodo.20633161) (v2.1), concept DOI [10.5281/zenodo.20633160](https://doi.org/10.5281/zenodo.20633160) (always resolves to the latest version). Machine-readable metadata in `CITATION.cff`.
+
+```bibtex
+@misc{klueppel2026nexus,
+  author    = {Kl{\"u}ppel, Marco},
+  title     = {The Nexus Principle: Emergent Spacetime, Gauge Redundancy,
+               and the Dark Sector from Stationarity of Entanglement and Complexity},
+  year      = 2026,
+  month     = jun,
+  publisher = {Zenodo},
+  version   = {v2.1},
+  doi       = {10.5281/zenodo.20633161},
+  url       = {https://doi.org/10.5281/zenodo.20633161}
+}
+```
